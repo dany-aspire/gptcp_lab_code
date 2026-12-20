@@ -1,0 +1,235 @@
+========================================================================
+CO2: மென்பொருள் மேலாண்மையின் அடிப்படைகள், RPM மற்றும் YUM
+முழுமையான படிப்படியான ஆய்வகப் பயிற்சிகள் (AlmaLinux 10 / RHEL அடிப்படையிலான கணினிகள்)
+========================================================================
+
+------------------------------------------------------------------------
+பகுதி 0: சூழலைத் தயாரித்தல் மற்றும் தேவையான RPM தொகுப்புகளைப் பதிவிறக்குதல்
+------------------------------------------------------------------------
+1. EPEL களஞ்சியத்தை (ranger-க்காக) இயக்கி yum-utils-ஐ நிறுவவும்:
+   sudo yum install -y epel-release yum-utils
+
+2. உள்ளூர் RPM கோப்புகளுக்கென ஒரு பணிக் கோப்பகத்தை உருவாக்கவும்:
+   mkdir -p ~/rpm_lab && cd ~/rpm_lab
+
+3. offline RPM பயிற்சிகளுக்காக ranger, openssh-clients மற்றும்
+   ImageMagick (mogrify கட்டளையை வழங்கும் தொகுப்பு) ஆகியவற்றைப் பதிவிறக்கவும்:
+   yumdownloader ranger openssh-clients ImageMagick
+
+4. amd-ucode-firmware-இன் கிடைக்கக்கூடிய பதிப்புகளைப் பார்த்து,
+   offline RPM மேம்படுத்தல் பயிற்சிக்காக பழைய மற்றும் புதிய ஆகிய
+   இரண்டு build-களையும் பதிவிறக்கவும்.
+   (amd-ucode-firmware என்பது துணைத் தொகுப்புகளோ கூடுதல் சார்புகளோ
+   இல்லாத தனித்த .noarch.rpm தொகுப்பாகும்.)
+
+   yum list --showduplicates amd-ucode-firmware
+
+   # பழைய (20261026-23.5.el10_2), புதிய (20261111-26.1.el10_3) RPM-களைப் பதிவிறக்கவும்:
+   yumdownloader amd-ucode-firmware-20261026-23.5.el10_2 amd-ucode-firmware-20261111-26.1.el10_3
+
+   சரிபார்ப்பு:
+   ls -lh ~/rpm_lab/*.rpm
+
+
+------------------------------------------------------------------------
+பகுதி 1: RPM மட்டும் பயன்படுத்தி 'ranger'-ஐ நிறுவுதல் மற்றும் நீக்குதல் (OFFLINE)
+------------------------------------------------------------------------
+1. ranger ஏற்கனவே நிறுவப்படவில்லை என்பதை உறுதிப்படுத்தவும்:
+   cd ~/rpm_lab
+   sudo rpm -e ranger 2>/dev/null
+
+2. உள்ளூர் .rpm கோப்பிலிருந்து ranger-ஐ நிறுவவும் (விரிவான தகவல் + hash முன்னேற்றம்):
+   sudo rpm -ivh ranger-*.rpm
+
+3. நிறுவலைச் சரிபார்த்து, தொகுப்பு விவரங்களைப் பார்க்கவும்:
+   which ranger
+   rpm -qi ranger
+   rpm -ql ranger | head -n 15
+
+4. rpm பயன்படுத்தி ranger-ஐ நீக்கவும்:
+   sudo rpm -e ranger
+
+   சரிபார்ப்பு:
+   which ranger    # வெளியீடு: no ranger in (...) என்று இருக்க வேண்டும்
+
+
+------------------------------------------------------------------------
+பகுதி 2: YUM மட்டும் பயன்படுத்தி 'ranger'-ஐ நிறுவுதல் மற்றும் நீக்குதல் (ONLINE REPOSITORY)
+------------------------------------------------------------------------
+1. இயக்கப்பட்டுள்ள களஞ்சியங்களில் ranger-ஐத் தேடி அதன் விவரங்களைப் பார்க்கவும்:
+   yum search ranger
+   yum info ranger
+
+2. YUM பயன்படுத்தி ranger-ஐ நிறுவவும்:
+   sudo yum install -y ranger
+
+3. நிறுவப்பட்ட பதிப்பு மற்றும் களஞ்சிய நிலையைச் சரிபார்க்கவும்:
+   ranger --version
+   yum list installed ranger
+
+4. YUM பயன்படுத்தி ranger-ஐ நீக்கவும்:
+   sudo yum remove -y ranger
+
+   சரிபார்ப்பு:
+   yum list installed ranger    # No matching Packages என்று காட்ட வேண்டும்
+
+
+------------------------------------------------------------------------
+பகுதி 3: YUM பயன்படுத்தி உள்ளூர் RPM-ஐ நிறுவுதல் (DEPENDENCY RESOLUTION)
+------------------------------------------------------------------------
+1. உள்ளூரில் பதிவிறக்கம் செய்த ranger RPM-ஐ YUM வழியாக நிறுவவும்.
+   இதனால் தேவையான சார்புத் தொகுப்புகள் களஞ்சியங்களிலிருந்து தானாகத் தீர்க்கப்படும்:
+
+   cd ~/rpm_lab
+   sudo yum localinstall -y ./ranger-*.rpm
+   # (AlmaLinux 10-இல் 'sudo yum install -y ./ranger-*.rpm' கட்டளையும் செயல்படும்)
+
+   சரிபார்ப்பு:
+   yum list installed ranger    # மூலமாக @commandline காட்டப்படும்
+
+
+------------------------------------------------------------------------
+பகுதி 4A: RPM மட்டும் பயன்படுத்தி மேம்படுத்துதல் ('amd-ucode-firmware' OFFLINE)
+------------------------------------------------------------------------
+முன்தேவைகள்: பகுதி 0-இல் குறிப்பிட்டபடி amd-ucode-firmware-இன் இரண்டு
+.rpm கோப்புகளும் (20261026-23.5.el10_2 மற்றும் 20261111-26.1.el10_3)
+~/rpm_lab கோப்பகத்தில் இருப்பதை உறுதிப்படுத்தவும்.
+
+1. amd-ucode-firmware தற்போது நிறுவப்படவில்லை என்பதை உறுதிப்படுத்தவும்:
+   cd ~/rpm_lab
+   sudo rpm -e amd-ucode-firmware 2>/dev/null
+   rpm -q amd-ucode-firmware
+   # வெளியீடு: package amd-ucode-firmware is not installed
+
+2. பழைய amd-ucode-firmware .rpm தொகுப்பை நிறுவவும்:
+   sudo rpm -ivh amd-ucode-firmware-20261026-23.5.el10_2.noarch.rpm
+   rpm -q amd-ucode-firmware
+   # வெளியீட்டை உறுதிப்படுத்தவும்: amd-ucode-firmware-20261026-23.5.el10_2.noarch
+
+3. rpm -Uvh பயன்படுத்தி புதிய .rpm தொகுப்பிற்கு மேம்படுத்தவும்:
+   sudo rpm -Uvh amd-ucode-firmware-20261111-26.1.el10_3.noarch.rpm
+
+4. புதிய பதிப்பு மட்டுமே நிறுவப்பட்டுள்ளதைச் சரிபார்த்து, பின்னர் நீக்கவும்:
+   rpm -q amd-ucode-firmware
+   # வெளியீட்டை உறுதிப்படுத்தவும்: amd-ucode-firmware-20261111-26.1.el10_3.noarch
+   sudo rpm -e amd-ucode-firmware
+
+
+------------------------------------------------------------------------
+பகுதி 4B: YUM மட்டும் பயன்படுத்தி மேம்படுத்துதல் ('amd-ucode-firmware' ONLINE)
+------------------------------------------------------------------------
+1. amd-ucode-firmware நிறுவப்படவில்லை என்பதை உறுதிப்படுத்தி,
+   கிடைக்கக்கூடிய பதிப்புகளைப் பட்டியலிடவும்:
+   sudo yum remove -y amd-ucode-firmware
+   yum list --showduplicates amd-ucode-firmware
+
+2. BaseOS களஞ்சியத்திலிருந்து பழைய பதிப்பைத் தெளிவாகக் குறிப்பிட்டு நிறுவவும்:
+   sudo yum install -y amd-ucode-firmware-20261026-23.5.el10_2
+
+3. பழைய பதிப்பு நிறுவப்பட்டுள்ளதா, புதுப்பிப்பு உள்ளதா எனச் சரிபார்க்கவும்:
+   yum list installed amd-ucode-firmware
+   yum check-update amd-ucode-firmware
+
+4. களஞ்சியத்தில் கிடைக்கும் சமீபத்திய பதிப்பிற்கு மேம்படுத்தவும்:
+   sudo yum update -y amd-ucode-firmware
+
+5. மேம்படுத்தல் வெற்றிகரமாக முடிந்ததா எனச் சரிபார்த்து, விருப்பமிருந்தால் நீக்கவும்:
+   yum list installed amd-ucode-firmware     # 20261111-26.1.el10_3 காட்டப்படும்
+   yum check-update amd-ucode-firmware       # புதுப்பிப்பு இல்லை என்றால் வெளியீடு காலியாக இருக்கும்
+   sudo yum remove -y amd-ucode-firmware
+
+
+------------------------------------------------------------------------
+பகுதி 5A: RPM மட்டும் பயன்படுத்தி மீண்டும் நிறுவுதல் ('git' மற்றும் 'openssh-clients')
+------------------------------------------------------------------------
+நோக்கம்: 'rpm -e' கட்டளை ஏன் 'git' போன்ற சார்ந்துள்ள தொகுப்புகளைப்
+பாதிக்கக்கூடும் என்பதையும், 'rpm -ivh --replacepkgs' கட்டளை காணாமல்
+போன configuration கோப்பை அதே இடத்தில் மீட்டமைப்பதையும் செய்முறையாகக் காண்பித்தல்.
+
+முன்தேவைகள்: git நிறுவப்பட்டிருக்க வேண்டும் (sudo yum install -y git).
+மேலும் openssh-clients-*.rpm கோப்பு பகுதி 0-இல் பதிவிறக்கம் செய்யப்பட்டு
+~/rpm_lab கோப்பகத்தில் இருக்க வேண்டும்.
+
+1. git மற்றும் /etc/ssh/ssh_config கோப்பு உள்ளனவா என உறுதிப்படுத்தவும்:
+   cd ~/rpm_lab
+   rpm -q git openssh-clients
+   ls -l /etc/ssh/ssh_config
+
+2. configuration கோப்பைத் தற்காலிகமாக நீக்கி, ஏற்பட்ட நிலையைச் சரிபார்க்கவும்:
+   sudo rm /etc/ssh/ssh_config
+   rpm -V openssh-clients
+   # வெளியீட்டில்: missing   c /etc/ssh/ssh_config என்ற குறியீடுகள் வரும்
+
+3. சாதாரண 'rpm -ivh' கட்டளை இதை ஏன் சரிசெய்யாது என்பதைப் பார்க்கவும்:
+   sudo rpm -ivh openssh-clients-*.rpm
+   # வெளியீடு: openssh-clients-... தொகுப்பு ஏற்கனவே நிறுவப்பட்டுள்ளது என்று வரும்
+
+4. 'rpm -e' ஏன் சார்ந்துள்ள தொகுப்புகளால் தடுக்கப்படுகிறது என்பதைப் பார்க்கவும்:
+   sudo rpm -e openssh-clients
+   # வெளியீடு: Failed dependencies: openssh-clients is needed by git-...
+   # ('--nodeps' பயன்படுத்தி கட்டாயமாக நீக்கினால் git-இன் SSH தொடர்பு செயல்பாடு பாதிக்கப்படும்!)
+
+5. 'rpm -ivh --replacepkgs' பயன்படுத்தி அதே இடத்தில் சரியாக மீண்டும் நிறுவவும்:
+   sudo rpm -ivh --replacepkgs openssh-clients-*.rpm
+
+   சரிபார்ப்பு:
+   ls -l /etc/ssh/ssh_config    # configuration கோப்பு மீண்டும் உருவாக்கப்பட்டிருக்கும்
+   rpm -V openssh-clients       # வேறுபாடுகள் இல்லையெனில் வெளியீடு காலியாக இருக்கும்
+   rpm -q git && git --version  # git நிறுவல் மாறாமல் செயல்படும்
+
+
+------------------------------------------------------------------------
+பகுதி 5B: YUM மட்டும் பயன்படுத்தி மீண்டும் நிறுவுதல் ('git' மற்றும் 'openssh-clients')
+------------------------------------------------------------------------
+நோக்கம்: 'yum remove' கட்டளை சார்புத் தொகுப்புகளையும் நீக்கக்கூடும்
+என்பதையும், 'yum reinstall' காணாமல் போன configuration கோப்பை அதே
+இடத்தில் சரிசெய்வதையும் செய்முறையாகக் காண்பித்தல்.
+
+1. git-ஐ நிறுவவும் (இதன் சார்பாக openssh-clients நிறுவப்படும்):
+   sudo yum install -y git
+   git --version
+   ls -l /etc/ssh/ssh_config
+
+2. configuration கோப்பைத் தற்காலிகமாக நீக்கவும்:
+   sudo rm /etc/ssh/ssh_config
+   ls -l /etc/ssh/ssh_config    # No such file or directory என்று வரும்
+
+3. சாதாரண 'yum install' ஏன் இதைச் சரிசெய்யாது என்பதைப் பார்க்கவும்:
+   sudo yum install -y openssh-clients
+   # வெளியீடு: openssh-clients ஏற்கனவே நிறுவப்பட்டுள்ளது; மாற்றம் தேவையில்லை என்று வரும்
+
+4. 'yum remove + yum install' முறையால் ஏற்படும் கூடுதல் பாதிப்பைக் காணவும்:
+   # முதலில் -y இல்லாமல் இயக்கி, நீக்கப்படவுள்ள தொகுப்புகளைப் பார்வையிடவும்:
+   sudo yum remove openssh-clients
+   # YUM, 'openssh-clients' உடன் அதைச் சார்ந்துள்ள 'git' தொகுப்பையும் நீக்குவதைக் கவனிக்கவும்!
+   # உறுதிப்படுத்த 'y' அழுத்திய பின் இயக்கவும்:
+   sudo yum install -y openssh-clients
+   ls -l /etc/ssh/ssh_config    # கோப்பு மீண்டும் இருக்கும்; ஆனால்:
+   git --version                # git: command not found என்று தோல்வியடையும்!
+
+5. 'yum reinstall' பயன்படுத்தி அதே இடத்தில் சரியாக மீண்டும் நிறுவவும்:
+   # முதலில் முந்தைய நிலையை மீட்டமைக்கவும்:
+   sudo yum install -y git
+   sudo rm /etc/ssh/ssh_config
+
+   # YUM வழியாக openssh-clients-ஐ அதே இடத்தில் மீண்டும் நிறுவவும்:
+   sudo yum reinstall -y openssh-clients
+
+   சரிபார்ப்பு:
+   ls -l /etc/ssh/ssh_config    # configuration கோப்பு மீண்டும் இருக்கும்
+   git --version                # git தொடர்ந்து நிறுவப்பட்டு செயல்படும்
+
+
+------------------------------------------------------------------------
+பகுதி 6: 'mogrify' ஆவணங்களைக் கண்டறிந்து ஒழுங்குபடுத்துதல் (கூடுதல் பயிற்சி)
+------------------------------------------------------------------------
+1. 'mogrify' கட்டளையை வழங்கும் தொகுப்பைக் கண்டறிந்து நிறுவவும்:
+   yum provides */mogrify
+   sudo yum install -y ImageMagick
+
+2. ImageMagick-இன் அனைத்து ஆவணக் கோப்புகளையும் ஒழுங்குபடுத்தி,
+   ranger-இல் அவற்றைப் பார்வையிடவும்:
+   mkdir -p ~/workstation_docs/mogrify_docs
+   rpm -qd ImageMagick | xargs -I {} cp --parents {} ~/workstation_docs/mogrify_docs/
+   ranger ~/workstation_docs/mogrify_docs
+========================================================================
