@@ -1,0 +1,81 @@
+Additional Bootstrap buttons for buttons1.html
+=================================================
+
+Instructions
+------------
+Open buttons1.html. Find the existing Bootstrap Primary Button section.
+Paste the following sections AFTER the existing primary button and BEFORE
+the closing </body> tag. Keep the existing manual CSS button and primary
+button unchanged.
+
+3. Bootstrap contextual button variants
+---------------------------------------
+<h3 class="mt-4">3. Other Bootstrap Button Variants</h3>
+
+<button class="btn btn-secondary">Secondary</button>
+<button class="btn btn-success">Success</button>
+<button class="btn btn-danger">Danger</button>
+<button class="btn btn-warning">Warning</button>
+<button class="btn btn-info">Info</button>
+<button class="btn btn-light">Light</button>
+<button class="btn btn-dark">Dark</button>
+<button class="btn btn-link">Link</button>
+
+4. Outline buttons
+------------------
+<h3 class="mt-4">4. Outline Buttons</h3>
+
+<button class="btn btn-outline-primary">Primary</button>
+<button class="btn btn-outline-secondary">Secondary</button>
+<button class="btn btn-outline-success">Success</button>
+<button class="btn btn-outline-danger">Danger</button>
+<button class="btn btn-outline-warning">Warning</button>
+<button class="btn btn-outline-info">Info</button>
+<button class="btn btn-outline-dark">Dark</button>
+
+5. Button sizes
+---------------
+<h3 class="mt-4">5. Button Sizes</h3>
+
+<button class="btn btn-primary btn-lg">Large Button</button>
+<button class="btn btn-primary">Default Button</button>
+<button class="btn btn-primary btn-sm">Small Button</button>
+
+6. Disabled buttons
+-------------------
+<h3 class="mt-4">6. Disabled Buttons</h3>
+
+<button class="btn btn-primary" disabled>Disabled Primary</button>
+<button class="btn btn-success" disabled>Disabled Success</button>
+
+7. Full-width button
+--------------------
+<h3 class="mt-4">7. Full-width Button</h3>
+
+<div class="d-grid gap-2">
+    <button class="btn btn-primary" type="button">
+        Full-width Button
+    </button>
+</div>
+
+8. Button group
+---------------
+<h3 class="mt-4">8. Button Group</h3>
+
+<div class="btn-group" role="group" aria-label="Example button group">
+    <button type="button" class="btn btn-primary">Left</button>
+    <button type="button" class="btn btn-primary">Middle</button>
+    <button type="button" class="btn btn-primary">Right</button>
+</div>
+
+Notes for students
+------------------
+- The =btn= class is the basic Bootstrap button class.
+- Classes such as =btn-success= and =btn-danger= choose the button's appearance.
+- Outline variants use classes beginning with =btn-outline-=.
+- =btn-lg= and =btn-sm= change button size.
+- The HTML =disabled= attribute prevents a button from being used.
+- =d-grid= makes the button fill the available width of its container.
+- =btn-group= places related buttons together.
+
+After pasting, save buttons1.html and refresh the browser.
