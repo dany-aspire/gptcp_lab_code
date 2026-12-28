@@ -1,0 +1,127 @@
+Remaining skill cards for skills.html
+========================================
+
+These snippets use the same Bootstrap grid structure and Devicon icon classes as the
+existing Go and Python cards. Add them inside the existing <div class="row g-4">,
+after the Python card and before the closing </div> for the row.
+
+HTML5
+-----
+<!-- HTML5 -->
+<div class="col-6 col-md-4 col-lg-2">
+    <div class="skill-card">
+        <i class="devicon-html5-plain colored"></i>
+        <p>HTML5</p>
+    </div>
+</div>
+
+CSS3
+----
+<!-- CSS3 -->
+<div class="col-6 col-md-4 col-lg-2">
+    <div class="skill-card">
+        <i class="devicon-css3-plain colored"></i>
+        <p>CSS3</p>
+    </div>
+</div>
+
+JavaScript
+----------
+<!-- JavaScript -->
+<div class="col-6 col-md-4 col-lg-2">
+    <div class="skill-card">
+        <i class="devicon-javascript-plain colored"></i>
+        <p>JavaScript</p>
+    </div>
+</div>
+
+Bootstrap
+---------
+<!-- Bootstrap -->
+<div class="col-6 col-md-4 col-lg-2">
+    <div class="skill-card">
+        <i class="devicon-bootstrap-plain colored"></i>
+        <p>Bootstrap</p>
+    </div>
+</div>
+
+jQuery
+------
+<!-- jQuery -->
+<div class="col-6 col-md-4 col-lg-2">
+    <div class="skill-card">
+        <i class="devicon-jquery-plain colored"></i>
+        <p>jQuery</p>
+    </div>
+</div>
+
+Flask
+-----
+<!-- Flask -->
+<div class="col-6 col-md-4 col-lg-2">
+    <div class="skill-card">
+        <i class="devicon-flask-original"></i>
+        <p>Flask</p>
+    </div>
+</div>
+
+MySQL
+-----
+<!-- MySQL -->
+<div class="col-6 col-md-4 col-lg-2">
+    <div class="skill-card">
+        <i class="devicon-mysql-plain colored"></i>
+        <p>MySQL</p>
+    </div>
+</div>
+
+Linux
+-----
+<!-- Linux -->
+<div class="col-6 col-md-4 col-lg-2">
+    <div class="skill-card">
+        <i class="devicon-linux-plain colored"></i>
+        <p>Linux</p>
+    </div>
+</div>
+
+Git
+---
+<!-- Git -->
+<div class="col-6 col-md-4 col-lg-2">
+    <div class="skill-card">
+        <i class="devicon-git-plain colored"></i>
+        <p>Git</p>
+    </div>
+</div>
+
+GitHub
+------
+<!-- GitHub -->
+<div class="col-6 col-md-4 col-lg-2">
+    <div class="skill-card">
+        <i class="devicon-github-original"></i>
+        <p>GitHub</p>
+    </div>
+</div>
+
+Visual Studio Code
+------------------
+<!-- Visual Studio Code -->
+<div class="col-6 col-md-4 col-lg-2">
+    <div class="skill-card">
+        <i class="devicon-vscode-plain colored"></i>
+        <p>Visual Studio Code</p>
+    </div>
+</div>
+
+Notes
+-----
+1. Keep the existing Go and Python cards; these are additional cards only.
+2. Paste each card inside the existing row. Do not paste them after the row's closing
+   </div> or outside the container.
+3. The existing Bootstrap and Devicon stylesheet links in skills.html are sufficient.
+4. Save skills.html and refresh the browser to see the added cards.
+5. The grid classes col-6 col-md-4 col-lg-2 retain the existing responsive layout:
+   two cards per row on narrow screens, three on medium screens, and six on large
+   screens.
