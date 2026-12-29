@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ml"><head><meta charset="utf-8"><title>4267 – Computer System Administration Lab II</title>
+<style>
+@page{size:A4;margin:19mm 20mm}body{font-family:"Noto Sans Malayalam","Noto Serif Malayalam",sans-serif;font-size:11pt;line-height:1.55;color:#111}
+header{text-align:center;font-family:"Times New Roman",serif;font-size:10pt;border-bottom:1.5px solid #7b2929;padding-bottom:5mm;margin-bottom:8mm}
+footer{position:fixed;bottom:-12mm;left:0;right:0;border-top:1.5px solid #7b2929;padding-top:2mm;font:8pt "Times New Roman",serif}
+h1,h2{font-family:"Times New Roman",serif}h1{text-align:center;font-size:14pt;margin:0 0 9mm}h2{font-size:11pt;margin:6mm 0 2mm}
+p{margin:2mm 0}pre{font:9pt "Courier New",monospace;margin:2mm 0 4mm 8mm;white-space:pre-wrap}
+.exp{page-break-after:always}.exp:last-child{page-break-after:auto}
+</style></head><body><header>4267 – Computer System Administration Lab II</header><footer>Department of Information Technology, GPC Purapuzha</footer>
+<section class="exp"><h1>M2.04 – Find and install the package providing mogrify</h1>
+<p><b>Aim:</b> YUM repository metadata ഉപയോഗിച്ച് <b>mogrify</b> command നൽകുന്ന package കണ്ടെത്തുക, package വിവരങ്ങൾ പരിശോധിക്കുക, തുടർന്ന് install ചെയ്യുക.</p>
+<p><b>Procedure:</b></p>
+<h2>Step 1 – Check the current package state</h2>
+<p>1. Terminal തുറന്ന് ImageMagick നേരത്തെ install ചെയ്തിട്ടുണ്ടോ എന്ന് പരിശോധിക്കുക:</p><pre>rpm -q ImageMagick</pre>
+<p>2. നേരത്തെ install ചെയ്തിട്ടുണ്ടെങ്കിൽ experiment ആരംഭിക്കുന്നതിന് മുമ്പ് remove ചെയ്യുക:</p><pre>sudo yum remove ImageMagick</pre>
+<h2>Step 2 – Find the package providing mogrify</h2>
+<p>1. Enabled repositories-ൽ mogrify command നൽകുന്ന package തിരയുക:</p><pre>yum provides '*/mogrify'</pre>
+<p>2. Result-ൽ കാണുന്ന package name തിരിച്ചറിയുക. പരീക്ഷിച്ച system-ൽ provider ImageMagick ആണ്.</p>
+<h2>Step 3 – Inspect and install the package</h2>
+<p>1. Package വിവരങ്ങൾ കാണുക:</p><pre>yum info ImageMagick</pre>
+<p>2. Package install ചെയ്യുക:</p><pre>sudo yum install ImageMagick</pre>
+<h2>Step 4 – Verify the installation</h2>
+<p>1. Command path കണ്ടെത്തുക:</p><pre>command -v mogrify</pre>
+<p>2. Command version കാണുക:</p><pre>mogrify -version</pre>
+<p>3. ഈ command ഏത് package-ിന്റെ ഭാഗമാണെന്ന് കണ്ടെത്തുക:</p><pre>rpm -qf "$(command -v mogrify)"</pre>
+<p><b>Result:</b> mogrify command നൽകുന്ന package കണ്ടെത്തി, വിവരങ്ങൾ പരിശോധിച്ച് install ചെയ്യുകയും installation verify ചെയ്യുകയും ചെയ്തു.</p>
+<p>Date: ................................................</p></section>
+<section class="exp"><h1>M2.05 – List and organize package documentation files</h1>
+<p><b>Aim:</b> RPM ഉപയോഗിച്ച് ഒരു package install ചെയ്യുന്ന files-ഉം documentation-ഉം പരിശോധിക്കുകയും documentation files വേറൊരു directory-യിൽ ക്രമീകരിക്കുകയും ചെയ്യുക.</p>
+<p><b>Procedure:</b></p>
+<h2>Step 1 – Install ImageMagick</h2>
+<p>1. ImageMagick install ചെയ്തിട്ടുണ്ടോ എന്ന് പരിശോധിക്കുക:</p><pre>rpm -q ImageMagick</pre>
+<p>2. നേരത്തെ install ചെയ്തിട്ടുണ്ടെങ്കിൽ experiment തുടങ്ങുന്നതിന് മുമ്പ് remove ചെയ്യുക:</p><pre>sudo yum remove ImageMagick</pre>
+<p>3. ImageMagick install ചെയ്യുക:</p><pre>sudo yum install ImageMagick</pre>
+<h2>Step 2 – Inspect package information and files</h2>
+<p>1. Package name ഒരു variable-ൽ സൂക്ഷിക്കുക:</p><pre>PKG='ImageMagick'</pre>
+<p>2. Package-ിന്റെ വിശദാംശങ്ങൾ കാണുക:</p><pre>rpm -qi "$PKG"</pre>
+<p>3. Package install ചെയ്ത എല്ലാ files-ഉം കാണുക:</p><pre>rpm -ql "$PKG"</pre>
+<p>4. Documentation ആയി അടയാളപ്പെടുത്തിയ files കാണുക:</p><pre>rpm -qd "$PKG"</pre>
+<h2>Step 3 – Collect the documentation files</h2>
+<p>1. Documentation സൂക്ഷിക്കാൻ directory സൃഷ്ടിക്കുക:</p><pre>mkdir -p "$HOME/workstation_docs/mogrify_docs"</pre>
+<p>2. Original directory paths നിലനിർത്തിക്കൊണ്ട് documentation files copy ചെയ്യുക:</p><pre>while IFS= read -r file; do
+    [ -f "$file" ] && cp --parents "$file" "$HOME/workstation_docs/mogrify_docs/"
+done &lt; &lt;(rpm -qd "$PKG")</pre>
+<p>3. Copy ചെയ്ത files list ചെയ്യുക:</p><pre>find "$HOME/workstation_docs/mogrify_docs" -type f</pre>
+<h2>Step 4 – Browse the collected documentation</h2>
+<p>1. Ranger install ചെയ്തിട്ടുണ്ടെങ്കിൽ directory തുറക്കുക:</p><pre>ranger "$HOME/workstation_docs/mogrify_docs"</pre>
+<p>2. Documentation files-ഉം അവയുടെ directory structure-ഉം പരിശോധിക്കുക.</p>
+<p><b>Result:</b> Package files-ഉം documentation-ഉം list ചെയ്ത് documentation files വേറൊരു directory-യിൽ ശേഖരിച്ചു.</p>
+<p>Date: ................................................</p></section></body></html>
