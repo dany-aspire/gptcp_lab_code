@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>4267 – Computer System Administration Lab II</title>
+<style>
+@page{size:A4;margin:19mm 20mm}body{font-family:"Times New Roman",serif;font-size:11pt;line-height:1.35;color:#111}
+header{text-align:center;font-size:10pt;border-bottom:1.5px solid #7b2929;padding-bottom:5mm;margin-bottom:8mm}
+footer{position:fixed;bottom:-12mm;left:0;right:0;border-top:1.5px solid #7b2929;padding-top:2mm;font-size:8pt}
+h1{text-align:center;font-size:14pt;margin:0 0 9mm}h2{font-size:11pt;margin:6mm 0 2mm}
+p{margin:2mm 0}pre{font:9pt "Courier New",monospace;margin:2mm 0 4mm 8mm;white-space:pre-wrap}
+.exp{page-break-after:always}.exp:last-child{page-break-after:auto}
+</style></head><body><header>4267 – Computer System Administration Lab II</header><footer>Department of Information Technology, GPC Purapuzha</footer>
+<section class="exp"><h1>M2.04 – Find and install the package providing mogrify</h1>
+<p><b>Aim:</b> To use YUM repository metadata to identify the package that provides the <b>mogrify</b> command, inspect the package and install it.</p>
+<p><b>Procedure:</b></p>
+<h2>Step 1 – Check the current package state</h2>
+<p>1. Open Terminal and check whether ImageMagick is already installed:</p><pre>rpm -q ImageMagick</pre>
+<p>2. If it is installed, remove it so that this experiment starts from a clean state:</p><pre>sudo yum remove ImageMagick</pre>
+<h2>Step 2 – Find the package providing mogrify</h2>
+<p>1. Search the enabled repositories for the package that provides the command:</p><pre>yum provides '*/mogrify'</pre>
+<p>2. Identify the package name shown in the result. On the tested system, the provider is ImageMagick.</p>
+<h2>Step 3 – Inspect and install the package</h2>
+<p>1. Display package information:</p><pre>yum info ImageMagick</pre>
+<p>2. Install the package:</p><pre>sudo yum install ImageMagick</pre>
+<h2>Step 4 – Verify the installation</h2>
+<p>1. Find the command path:</p><pre>command -v mogrify</pre>
+<p>2. Display the command version:</p><pre>mogrify -version</pre>
+<p>3. Identify the package that owns the command:</p><pre>rpm -qf "$(command -v mogrify)"</pre>
+<p><b>Result:</b> The package providing <b>mogrify</b> was identified, inspected, installed and verified.</p>
+<p>Date: ................................................</p></section>
+<section class="exp"><h1>M2.05 – List and organize package documentation files</h1>
+<p><b>Aim:</b> To use RPM to inspect the files and documentation installed by a package, and collect its documentation files in a separate directory.</p>
+<p><b>Procedure:</b></p>
+<h2>Step 1 – Install ImageMagick</h2>
+<p>1. Check whether ImageMagick is installed:</p><pre>rpm -q ImageMagick</pre>
+<p>2. If it is already installed, remove it before beginning this experiment:</p><pre>sudo yum remove ImageMagick</pre>
+<p>3. Install ImageMagick:</p><pre>sudo yum install ImageMagick</pre>
+<h2>Step 2 – Inspect package information and files</h2>
+<p>1. Set the package name:</p><pre>PKG='ImageMagick'</pre>
+<p>2. Display detailed package information:</p><pre>rpm -qi "$PKG"</pre>
+<p>3. List all files installed by the package:</p><pre>rpm -ql "$PKG"</pre>
+<p>4. List files marked as documentation:</p><pre>rpm -qd "$PKG"</pre>
+<h2>Step 3 – Collect the documentation files</h2>
+<p>1. Create a directory to store the documentation:</p><pre>mkdir -p "$HOME/workstation_docs/mogrify_docs"</pre>
+<p>2. Copy documentation files while preserving their original directory paths:</p><pre>while IFS= read -r file; do
+    [ -f "$file" ] && cp --parents "$file" "$HOME/workstation_docs/mogrify_docs/"
+done &lt; &lt;(rpm -qd "$PKG")</pre>
+<p>3. List the collected files:</p><pre>find "$HOME/workstation_docs/mogrify_docs" -type f</pre>
+<h2>Step 4 – Browse the collected documentation</h2>
+<p>1. Open the directory in Ranger, if Ranger is installed:</p><pre>ranger "$HOME/workstation_docs/mogrify_docs"</pre>
+<p>2. Observe the collected documentation files and their directory structure.</p>
+<p><b>Result:</b> The package files and documentation were listed, and the documentation files were collected in a separate directory.</p>
+<p>Date: ................................................</p></section></body></html>
