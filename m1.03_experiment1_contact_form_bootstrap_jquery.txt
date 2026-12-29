@@ -1,0 +1,309 @@
+M1.03 - BOOTSTRAP AND JQUERY
+EXPERIMENT 1: CONTACT FORM USING BOOTSTRAP AND JQUERY
+==============================================================
+
+Aim
+-------------------------------------------------------
+Create a contact form using Bootstrap form controls and use jQuery to check the entered values and display an appropriate feedback message.
+
+
+Step 1 - Create the HTML skeleton
+-------------------------------------------------------
+Create experiment1-contact-form.html. Paste the following complete skeleton. It contains the Bootstrap stylesheet, the form fields and the jQuery library. The custom jQuery code will be added in the marked script area in later steps.
+
+
+[html CODE]
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name"viewport" content"widthdevice-width, initial-scale1.0">
+    <title>Contact Form</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+</head>
+<body>
+
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6">
+
+                <h1 class="text-center mb-4">Contact Me</h1>
+
+                <form id="contactForm">
+                    <!-- Form fields will be added here. -->
+                </form>
+
+                <div id"formMessage" class"mt-3"></div>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script>
+        // jQuery code will be added here.
+    </script>
+
+</body>
+</html>
+[END CODE]
+
+Save and open the file. Confirm that the heading appears. The form is empty at this stage.
+
+
+Step 2 - Add the Name field
+-------------------------------------------------------
+Find <!-- Form fields will be added here. --> and replace it with the following code:
+
+
+[html CODE]
+
+<div class="mb-3">
+    <label for"visitorName" class"form-label">Your Name</label>
+    <input type="text"
+           class="form-control"
+           id="visitorName"
+           placeholder="Enter your name">
+</div>
+[END CODE]
+
+Save and refresh. Explain the label, input, form-label and form-control classes.
+
+
+Step 3 - Add the Email field
+-------------------------------------------------------
+Paste this immediately after the Name field, still inside the form:
+
+
+[html CODE]
+
+<div class="mb-3">
+    <label for"visitorEmail" class"form-label">Your Email</label>
+    <input type="email"
+           class="form-control"
+           id="visitorEmail"
+           placeholder="Enter your email">
+</div>
+[END CODE]
+
+Explain the difference between type"text" and type"email".
+
+
+Step 4 - Add the Message field and Submit button
+-------------------------------------------------------
+Paste this after the Email field, still inside the form:
+
+
+[html CODE]
+
+<div class="mb-3">
+    <label for"visitorMessage" class"form-label">Your Message</label>
+    <textarea class="form-control"
+              id="visitorMessage"
+              rows="4"
+              placeholder="Write your message"></textarea>
+</div>
+
+<button type"submit" class"btn btn-primary">Submit</button>
+[END CODE]
+
+Save and refresh. The form should now have three fields and a Bootstrap button. Try entering text; the form does not perform any action yet.
+
+
+Step 5 - Add the document-ready structure and submit handler
+-------------------------------------------------------
+Find the comment // jQuery code will be added here. inside the script element. Replace it with:
+
+
+[javascript CODE]
+
+$(document).ready(function () {
+
+    $("#contactForm").submit(function (event) {
+
+        event.preventDefault();
+
+        // Validation code will be added here.
+
+    });
+
+});
+[END CODE]
+
+Explain that $(document).ready() waits until the HTML document is ready, the selector finds the form by ID, and submit() registers a function to run when the form is submitted. event.preventDefault() stops the normal form submission and page reload.
+
+
+Step 6 - Read the values entered by the user
+-------------------------------------------------------
+Replace the comment // Validation code will be added here. with:
+
+
+[javascript CODE]
+
+const name = $("#visitorName").val().trim();
+const email = $("#visitorEmail").val().trim();
+const message = $("#visitorMessage").val().trim();
+
+console.log(name, email, message);
+[END CODE]
+
+Open the browser developer console, enter values and submit the form. Explain val() and trim(). The values are displayed in the console for this temporary demonstration.
+
+
+Step 7 - Check whether any field is empty
+-------------------------------------------------------
+Replace the console.log(...) line with this conditional block:
+
+
+[javascript CODE]
+
+if (name == "" || email = "" || message == "") {
+
+    $("#formMessage")
+        .addClass("alert alert-danger")
+        .text("Please fill in all fields.");
+
+} else {
+
+    $("#formMessage")
+        .addClass("alert alert-success")
+        .text("Thank you, " + name + "! Your form has been completed.");
+
+}
+[END CODE]
+
+Test the form with all fields empty, then with only some fields completed, and finally with all fields completed. Explain the if/else condition and the use of || (OR).
+
+
+Step 8 - Clear old feedback styling before displaying a new result
+-------------------------------------------------------
+To ensure that the feedback does not retain the previous colour, replace the conditional block from Step 7 with this improved version:
+
+
+[javascript CODE]
+
+if (name == "" || email = "" || message == "") {
+
+    $("#formMessage")
+        .removeClass("alert-success")
+        .addClass("alert alert-danger")
+        .text("Please fill in all fields.");
+
+} else {
+
+    $("#formMessage")
+        .removeClass("alert-danger")
+        .addClass("alert alert-success")
+        .text("Thank you, " + name + "! Your form has been completed.");
+
+}
+[END CODE]
+
+Test an unsuccessful submission followed by a successful one, and then a successful submission followed by an unsuccessful one.
+
+
+Step 9 - Reset the form after success
+-------------------------------------------------------
+Paste this line inside the else block, immediately after the feedback message chain:
+
+
+[javascript CODE]
+
+$("#contactForm")[0].reset();
+[END CODE]
+
+Test the form again. When all fields are completed and Submit is clicked, the success message should appear and the fields should be cleared. When any field is empty, the error message should appear and the entered values should remain available for correction.
+
+
+Complete jQuery code for reference
+-------------------------------------------------------
+After completing the increments, the script element should contain this code:
+
+
+[javascript CODE]
+
+$(document).ready(function () {
+
+    $("#contactForm").submit(function (event) {
+
+        event.preventDefault();
+
+        const name = $("#visitorName").val().trim();
+        const email = $("#visitorEmail").val().trim();
+        const message = $("#visitorMessage").val().trim();
+
+        if (name == "" || email = "" || message == "") {
+
+            $("#formMessage")
+                .removeClass("alert-success")
+                .addClass("alert alert-danger")
+                .text("Please fill in all fields.");
+
+        } else {
+
+            $("#formMessage")
+                .removeClass("alert-danger")
+                .addClass("alert alert-success")
+                .text("Thank you, " + name + "! Your form has been completed.");
+
+            $("#contactForm")[0].reset();
+
+        }
+
+    });
+
+});
+[END CODE]
+
+Explanation of important jQuery statements
+-------------------------------------------------------
+| Statement | Purpose |
+|-----------+---------|
+| $(document).ready(function () { ... }) | Runs the code after the document is ready |
+| $("#contactForm") | Selects the form using its ID |
+| submit(function (event) { ... }) | Registers a handler for form submission |
+| event.preventDefault() | Prevents the browser's default form submission |
+| $("#visitorName").val() | Reads the value entered in the name field |
+| trim() | Removes whitespace from the beginning and end of a string |
+| if / else | Chooses an action based on a condition |
+| addClass() | Adds one or more CSS classes |
+| removeClass() | Removes specified CSS classes |
+| text() | Sets the text displayed in an element |
+| $("#contactForm")[0].reset() | Resets the form fields |
+
+This is client-side demonstration validation only. It does not send or store a message, and it is not a substitute for server-side validation in a real application. The browser's email input type may also perform its own basic format check.
+
+
+Student tasks
+-------------------------------------------------------
+- Change the heading and button text.
+- Change the Bootstrap button variant.
+- Submit the form with all fields empty and observe the error message.
+- Enter only some fields and submit again.
+- Complete all fields and observe the success message.
+- Change the feedback text and its Bootstrap alert colour.
+- Add another field and include it in the jQuery validation condition.
+
+
+M1.03 submission and checks
+-------------------------------------------------------
+- Submit experiment1-contact-form.html.
+- Demonstrate the empty-field validation.
+- Demonstrate the success message.
+- Explain the purpose of val(), submit() and preventDefault().
+- Explain which parts are styled by Bootstrap and which actions are handled by jQuery.
+
+** CO1 final practical - Personal Profile Website
+At the end of M1.03, the same project should demonstrate:
+- Meaningful HTML5 structure.
+- CSS styling and responsive layout.
+- JavaScript interaction.
+- Bootstrap layout and components.
+- jQuery-based interaction.
+
+Students should be able to explain which technology is responsible for structure, styling, layout components and interactive behaviour.
+
+** CO1 revision questions
