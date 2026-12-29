@@ -44,8 +44,5 @@ p{margin:2mm 0}pre{font:9pt "Courier New",monospace;margin:2mm 0 4mm 8mm;white-s
     [ -f "$file" ] && cp --parents "$file" "$HOME/workstation_docs/mogrify_docs/"
 done &lt; &lt;(rpm -qd "$PKG")</pre>
 <p>3. List the collected files:</p><pre>find "$HOME/workstation_docs/mogrify_docs" -type f</pre>
-<h2>Step 4 – Browse the collected documentation</h2>
-<p>1. Open the directory in Ranger, if Ranger is installed:</p><pre>ranger "$HOME/workstation_docs/mogrify_docs"</pre>
-<p>2. Observe the collected documentation files and their directory structure.</p>
 <p><b>Result:</b> The package files and documentation were listed, and the documentation files were collected in a separate directory.</p>
 <p>Date: ................................................</p></section></body></html>
